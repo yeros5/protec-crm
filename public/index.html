@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protec CRM</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b5d63">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--mute:light-dark(#5b6268,#9aa6a8);--rule:light-dark(#dfe3e5,#24323a);--panel:light-dark(#f4f6f6,#132024);--teal:light-dark(#0b5d63,#4fb3b9);--tealbg:light-dark(#0b5d63,#0f3c40);--acc:light-dark(#b3261e,#ff8a80);--ok:light-dark(#1d6b3a,#7fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(26px,4vw,36px)}h2{font-size:24px;margin-bottom:12px}
+header{background:var(--tealbg);color:#fff}
+.top{max-width:1240px;margin:auto;padding:18px 16px 0;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.top p{margin:4px 0 0;opacity:.8;font-size:14px}
+nav{max-width:1240px;margin:auto;padding:12px 16px 0;display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:500;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:auto;padding:20px 16px 60px}
+button,.btn{font:inherit;font-size:15px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
+button.pri{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#06181a);font-weight:600}
+button.del{color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:9px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-size:13px;color:var(--mute);font-weight:500}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar input[type=search]{flex:1 1 220px;width:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-bottom:28px}
+.kpi{background:var(--bg);padding:16px 18px}
+.kpi b{display:block;font:400 38px/1.1 "Libre Caslon Text",Georgia,serif;color:var(--teal)}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.warn b{color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:28px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--panel);border-radius:12px;padding:10px;min-height:160px}
+.col h3{font-size:14px;margin:4px 4px 10px;display:flex;justify-content:space-between}
+.col h3 small{color:var(--mute);font-weight:500}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;width:100%;text-align:left;display:block;min-height:auto}
+.card:hover{border-color:var(--teal)}
+.card b{display:block;font-size:15px}
+.card small{color:var(--mute);display:block;font-size:13px}
+.card .val{color:var(--teal);font-weight:600;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:8px}
+td{border-bottom:1px solid var(--rule);padding:10px 8px;vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--panel)}
+.tag{display:inline-block;white-space:nowrap;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--panel);color:var(--mute)}
+.tag.t{background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal)}
+.tag.r{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.tag.g{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-bottom:1px solid var(--rule);padding:10px 0;display:flex;gap:12px;justify-content:space-between;align-items:baseline;cursor:pointer}
+.list li small{color:var(--mute)}
+.empty{color:var(--mute);padding:20px 0}
+.note{font-size:13px;color:var(--mute)}
+#ov{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto;z-index:9}
+#ov.on{display:flex}
+#dlg{background:var(--bg);border-radius:14px;width:min(760px,100%);padding:20px;box-shadow:0 20px 60px rgb(0 0 0/.3)}
+#dlg h2{margin-bottom:16px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.f .w{grid-column:1/-1}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:flex-end}
+.acts .sp{flex:1}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 70px 100px 90px 44px;gap:6px;align-items:center;margin-bottom:6px}
+.li .t{text-align:right;font-variant-numeric:tabular-nums}
+.li button{padding:0;min-height:40px}
+.tot{text-align:right;margin-top:10px;font-variant-numeric:tabular-nums}
+.tot b{font-size:20px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;display:none;z-index:10}
+#status{font-size:13px;opacity:.85}
+#status button{color:#fff;background:transparent;border-color:rgb(255 255 255/.5);min-height:34px;padding:4px 10px;font-size:13px;margin-left:8px}
+#login{position:fixed;inset:0;background:var(--tealbg);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#login.on{display:flex}
+#login form{background:var(--bg);border-radius:16px;padding:28px;width:min(400px,100%);display:grid;gap:14px}
+.msgs{display:grid;gap:8px;max-height:360px;overflow-y:auto;padding:4px}
+.bub{max-width:80%;padding:8px 12px;border-radius:12px;background:var(--panel);font-size:14px;white-space:pre-wrap}
+.bub.out{justify-self:end;background:color-mix(in srgb,var(--teal) 16%,var(--bg))}
+.bub small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.int{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--rule);padding:10px 0}
+@media print{header,nav,.acts,.bar,#toast{display:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--rule)}.li{grid-template-columns:minmax(0,1fr) 56px 84px 40px}.li .t{display:none}}
+
+.dbd{display:grid;grid-template-columns:repeat(var(--n),minmax(220px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.col.drop{outline:2px dashed var(--teal)}
+.card .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.card .row button,.card .row select{min-height:36px;padding:4px 8px;font-size:13px;width:auto}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.hbar{display:grid;grid-template-columns:minmax(90px,160px) minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.hbar i{display:block;height:18px;background:var(--teal);border-radius:4px;min-width:2px}
+.hbar.r i{background:var(--acc)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.opt{border:1px solid var(--rule);border-radius:12px;padding:12px}
+.opt.sel{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.opt .li{grid-template-columns:minmax(0,1fr) 54px 80px 36px}
+.opt .li .t{display:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.tabs button{min-height:38px;padding:6px 12px;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--teal);color:light-dark(#fff,#06181a);border-color:var(--teal)}
+.eq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 40px;gap:6px;margin-bottom:6px}
+@media(max-width:600px){.eq{grid-template-columns:1fr 1fr}.eq button{grid-column:span 2}}
+.sec{margin-top:30px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px}
+.book{max-width:820px}
+small.note,.note{font-size:13px}
+nav{scrollbar-width:thin}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<div class="top"><div><h1>Protec Security CRM</h1><p>Calls, dispatch, estimates, invoices and memberships in one place</p></div><span id="status">Connecting…</span></div>
+<nav id="nav">
+<a href="#today">Today</a><a href="#book">Book a call</a><a href="#dispatch">Dispatch</a><a href="#pipeline">Pipeline</a><a href="#customers">Customers</a><a href="#estimates">Estimates</a><a href="#jobs">Jobs</a><a href="#invoices">Invoices</a><a href="#memberships">Memberships</a><a href="#pricebook">Pricebook</a><a href="#team">Team</a><a href="#reports">Reports</a><a href="#setup">Setup</a>
+</nav>
+</header>
+<main id="main"><p class="empty">Loading your data…</p></main>
+<div id="ov" role="dialog" aria-modal="true"><div id="dlg"></div></div>
+<div id="toast" role="status"></div>
+<div id="login"><form id="lf"><h1 style="color:var(--teal)">Protec Security CRM</h1><p class="note" style="margin:0">Sign in with your staff account.</p>
+<label>Email<input id="l_email" type="email" autocomplete="username" required></label>
+<label>Password<input id="l_pass" type="password" autocomplete="current-password" required></label>
+<p id="l_err" style="color:var(--acc);margin:0;font-size:14px"></p><button class="pri" type="submit">Sign in</button></form></div>
+<script>
+{
+/* ---------- constants ---------- */
+const STAGES=["New lead","Site walk","Estimate sent","Won","Lost"];
+const JOBTYPES=["Install","Service call","Maintenance visit","Repair","Site walk","Warranty"];
+const JOBST=["Unscheduled","Scheduled","Dispatched","Working","On hold","Done","Cancelled"];
+const PRIOR=["Normal","High","Emergency"];
+const QST=["Draft","Sent","Accepted","Declined"];
+const PAYM=["Card","Check","Cash","ACH / Zelle","Financing"];
+const MST=["Active","Expired","Cancelled"];
+const BILL=["Annual","Monthly"];
+const CATS=["Cameras","Recorders","Storage","Networking","Cabling","Labor","Service","Accessories"];
+const EQTYPES=["Camera","NVR / DVR","Hard drive","PoE switch","Monitor","Other"];
+const COLORS=["#0b5d63","#b3261e","#6a4c93","#1d6b3a","#b86e00","#1f5fa8","#8a3b6b"];
+const DEF={tax:8.35,terms:30,sources:["Website form","Phone call","Referral","Google","Yelp","Repeat customer","Other"],spend:{},plans:[{name:"Basic care",price:240,visits:1},{name:"Premium care",price:420,visits:2},{name:"Premium + remote health checks",price:600,visits:2}],company:"Protec Security · 7797 N 1st St, Suite 632, Fresno, CA 93720 · (559) 259-0745"};
+const COLS=["leads","customers","quotes","jobs","invoices","memberships","pricebook","techs","calls","messages"];
+const S={settings:structuredClone(DEF)};COLS.forEach(c=>S[c]={});
+let ME=null,INT={},view="today",editing=null,cursor=null;const dl=true;
+const UI={q:"",jf:"Open",inf:"Open",day:null,ptab:"info",rmonths:6};
+
+/* ---------- helpers ---------- */
+const $=i=>document.getElementById(i);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const money=n=>"$"+Math.round(num(n)).toLocaleString("en-US");
+const money2=n=>(num(n)<=-0.005?"-":"")+"$"+Math.abs(num(n)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pdate=s=>{if(!s||!/^\d{4}-\d\d-\d\d/.test(s))return null;const[a,b,c]=s.slice(0,10).split("-").map(Number);return new Date(a,b-1,c)};
+const addDays=(s,n)=>{const d=pdate(s)||new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const addMonths=(s,n)=>{const d=pdate(s)||new Date();d.setMonth(d.getMonth()+n);return ymd(d)};
+const fdate=s=>{const d=pdate(s);return d?d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:d.getFullYear()!==new Date().getFullYear()?"numeric":undefined}):""};
+const fday=s=>{const d=pdate(s);return d?d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"}):""};
+const days=s=>{const d=pdate(s);if(!d)return null;return Math.round((d-pdate(today()))/864e5)};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const arr=k=>Object.values(S[k]);
+const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)};
+const who=id=>S.customers[id]||S.leads[id]||null;
+const custName=id=>{const c=who(id);return c?(c.business||c.name||"Untitled"):""};
+const tech=id=>S.techs[id];
+const techName=j=>tech(j.techId)?.name||j.tech||"Unassigned";
+const jst=j=>j.status==="In progress"?"Working":(j.status||"Scheduled");
+const lineSum=items=>(items||[]).reduce((a,i)=>a+num(i.qty)*num(i.price),0);
+const taxSum=(items,taxable)=>taxable===false?0:(items||[]).filter(i=>i.taxable!==false).reduce((a,i)=>a+num(i.qty)*num(i.price),0)*num(S.settings.tax)/100;
+const options=q=>q.options&&q.options.length?q.options:[{name:"Option",items:q.items||[]}];
+const qtotal=(q,i)=>{const o=options(q)[i??(q.chosen??0)]||{items:[]};const sub=lineSum(o.items),tax=taxSum(o.items,q.taxable);return{sub,tax,total:sub+tax}};
+const itotal=v=>{const sub=lineSum(v.items),tax=taxSum(v.items,v.taxable),total=sub+tax-num(v.discount),paid=(v.payments||[]).reduce((a,p)=>a+num(p.amount),0);return{sub,tax,total,paid,bal:total-paid}};
+const invStatus=v=>{if(v.void)return"Void";const t=itotal(v);if(t.total>0&&t.bal<=0.005)return"Paid";if(t.paid>0)return"Partial";if(v.due&&days(v.due)<0)return"Overdue";return"Unpaid"};
+const tagCls={Paid:"g",Partial:"t",Overdue:"r",Unpaid:"",Void:"",Draft:"",Sent:"t",Accepted:"g",Declined:"r",Done:"g",Working:"t",Dispatched:"t",Scheduled:"",Unscheduled:"r",Cancelled:"","On hold":"r",Active:"g",Expired:"r",Emergency:"r",High:"r"};
+const tag=s=>`<span class="tag ${tagCls[s]||""}">${esc(s)}</span>`;
+const nextNum=(col,key,start)=>Math.max(start-1,...arr(col).map(x=>parseInt(x[key])||0))+1;
+const hours=j=>{if(!j.clockIn||!j.clockOut)return 0;return Math.max(0,(new Date(j.clockOut)-new Date(j.clockIn))/36e5)};
+const memberOf=cid=>arr("memberships").find(m=>m.customer===cid&&m.status==="Active");
+
+/* ---------- storage (server API) ---------- */
+async function api(path,opt={}){
+ const r=await fetch("/api/"+path,{method:opt.method||"GET",headers:{"Content-Type":"application/json","X-Requested-With":"protec-crm"},body:opt.body!==undefined?JSON.stringify(opt.body):undefined,credentials:"same-origin"});
+ if(r.status===401&&!path.startsWith("auth/")){showLogin();throw new Error("Please sign in")}
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||r.statusText);return d}
+async function save(col,obj,quiet){obj.updated=new Date().toISOString();S[col][obj.id]=structuredClone(obj);if(!quiet)render();
+  try{const saved=await api(`docs/${col}/${encodeURIComponent(obj.id)}`,{method:"PUT",body:obj});S[col][obj.id]=saved;if(editing&&editing.d.id===obj.id&&editing.col===col){for(const k of["payToken","publicToken","qboId"])if(saved[k])editing.d[k]=saved[k]}return saved}catch(e){toast("Could not save: "+(e.message||e));$("status").firstChild.textContent="Not saved, check your connection "}}
+async function remove(col,id){delete S[col][id];render();try{await api(`docs/${col}/${encodeURIComponent(id)}`,{method:"DELETE"})}catch(e){toast("Could not delete: "+e.message)}}
+let setT;function saveSettings(now){clearTimeout(setT);setT=setTimeout(async()=>{try{await api("settings",{method:"PUT",body:S.settings})}catch(e){toast("Could not save settings: "+e.message)}},now?0:500)}
+function applyChanges(d){
+ if(d.full)COLS.forEach(c=>S[c]={});
+ for(const ch of d.changes){if(!S[ch.col])continue;if(ch.deleted)delete S[ch.col][ch.id];else S[ch.col][ch.id]={...ch.data,id:ch.id}}
+ if(d.settings)for(const k of Object.keys(DEF))if(d.settings[k]!=null)S.settings[k]=d.settings[k];
+ for(const k of["automations","autoReply","autoReplySms"])if(d.settings&&d.settings[k]!==undefined)S.settings[k]=d.settings[k];
+ cursor=d.cursor;return d.changes.length>0}
+async function pull(){try{const d=await api("data"+(cursor?"?since="+encodeURIComponent(cursor):""));const changed=applyChanges(d);setStatus("Synced");if(changed||d.full){const ae=document.activeElement;const typing=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);if(!typing||!$("main").contains(ae))render();refreshOpenEditor()}}catch(e){if(ME)setStatus("Offline, retrying…")}}
+function setStatus(t){$("status").innerHTML="";$("status").append(document.createTextNode((ME?ME.name||ME.email:"")+" · "+t+" "));if(ME){const b=document.createElement("button");b.textContent="Sign out";b.dataset.act="logout";$("status").append(b)}}
+function showLogin(){ME=null;$("login").classList.add("on");setTimeout(()=>$("l_email").focus(),50)}
+
+/* ---------- small renderers ---------- */
+const li=(col,id,left,sub,right)=>`<li data-ed="${col}" data-id="${esc(id)}"><span><b>${left}</b>${sub?`<br><small>${sub}</small>`:""}</span><span>${right||""}</span></li>`;
+const list=(rows,empty)=>rows.length?`<ul class="list">${rows.join("")}</ul>`:`<p class="empty">${empty}</p>`;
+const hbars=(rows,fmt=money,cls="")=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="hbar ${cls}"><span>${esc(r[0])}</span><i style="width:${(r[1]/mx*100).toFixed(1)}%"></i><span>${fmt(r[1])}${r[2]?` <small class="note">${esc(r[2])}</small>`:""}</span></div>`).join("")||`<p class="empty">No data yet.</p>`};
+const search=ph=>`<input type="search" id="q" placeholder="${ph}" value="${esc(UI.q)}">`;
+const match=o=>!UI.q||JSON.stringify(o).toLowerCase().includes(UI.q.toLowerCase());
+const sortName=(a,b)=>(a.business||a.name||"").localeCompare(b.business||b.name||"");
+
+/* ---------- views ---------- */
+const V={};
+V.today=()=>{
+  const open=arr("leads").filter(l=>!["Won","Lost"].includes(l.stage));
+  const tj=arr("jobs").filter(j=>j.date===today()&&!["Cancelled"].includes(jst(j)));
+  const unsch=arr("jobs").filter(j=>jst(j)==="Unscheduled"||(!j.date&&!["Done","Cancelled"].includes(jst(j))));
+  const late=arr("jobs").filter(j=>["Scheduled","Dispatched"].includes(jst(j))&&j.date&&days(j.date)<0);
+  const ar=arr("invoices").filter(v=>!v.void&&itotal(v).bal>0.005);
+  const od=ar.filter(v=>v.due&&days(v.due)<0);
+  const qs=arr("quotes").filter(q=>q.status==="Sent");
+  const mdue=arr("memberships").filter(m=>m.status==="Active"&&m.nextVisit&&days(m.nextVisit)<=30).sort((a,b)=>a.nextVisit.localeCompare(b.nextVisit));
+  const ren=arr("memberships").filter(m=>m.status==="Active"&&m.end&&days(m.end)<=45).sort((a,b)=>a.end.localeCompare(b.end));
+  const follow=[...open.filter(l=>l.followUp&&days(l.followUp)<=0).map(l=>["leads",l,l.followUp,l.stage]),...qs.filter(q=>q.followUp&&days(q.followUp)<=0).map(q=>["quotes",q,q.followUp,"Estimate "+money(qtotal(q,q.recommended??0).total)])].sort((a,b)=>a[2].localeCompare(b[2]));
+  const low=arr("pricebook").filter(p=>p.track&&num(p.stock)<=num(p.reorder));
+  const mrev=arr("invoices").flatMap(v=>v.payments||[]).filter(p=>(p.date||"").slice(0,7)===today().slice(0,7)).reduce((a,p)=>a+num(p.amount),0);
+  return `<div class="kpis">
+   <div class="kpi"><b>${money(mrev)}</b><span>collected this month</span></div>
+   <div class="kpi"><b>${tj.length}</b><span>jobs today${unsch.length?`, ${unsch.length} waiting to be scheduled`:""}</span></div>
+   <div class="kpi"><b>${money(qs.reduce((a,q)=>a+qtotal(q,q.recommended??0).total,0))}</b><span>in ${qs.length} open estimates</span></div>
+   <div class="kpi ${od.length?"warn":""}"><b>${money(ar.reduce((a,v)=>a+itotal(v).bal,0))}</b><span>unpaid${od.length?`, ${od.length} overdue`:""}</span></div></div>
+  <div class="grid2">
+   <section><h2>Today's board</h2>${list(tj.sort((a,b)=>(a.time||"").localeCompare(b.time||"")).map(j=>li("jobs",j.id,esc(j.title||j.type),`${esc(custName(j.customer))} · ${esc(techName(j))}${j.time?" · "+esc(j.time):""}`,tag(jst(j)))),"Nothing on the board today.")}
+   ${late.length?`<h2 class="sec">Late jobs</h2>${list(late.map(j=>li("jobs",j.id,esc(j.title||j.type),esc(custName(j.customer)),`<span class="tag r">${fdate(j.date)}</span>`)),"")}`:""}
+   ${unsch.length?`<h2 class="sec">Needs scheduling</h2>${list(unsch.map(j=>li("jobs",j.id,esc(j.title||j.type),esc(custName(j.customer)),tag(j.priority||"Normal"))),"")}`:""}
+   ${(()=>{const un=arr("messages").filter(x=>x.direction==="in"&&x.unread).sort((a,b)=>(b.at||"").localeCompare(a.at||""));return un.length?`<h2 class="sec">New texts from customers</h2>${list(un.map(x=>x.customer?`<li data-ed="${S.customers[x.customer]?"customers":"leads"}" data-id="${esc(x.customer)}" data-msgs="1"><span><b>${esc(custName(x.customer))}</b><br><small>${esc(x.body)}</small></span><span class="tag t">${new Date(x.at).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</span></li>`:`<li><span><b>${esc(x.from)}</b><br><small>${esc(x.body)}</small></span></li>`),"")}`:""})()}
+   <h2 class="sec">Follow up today</h2>${list(follow.map(([c,o,d,s])=>li(c,o.id,esc(c==="leads"?(o.business||o.name):custName(o.customer)),`${esc(s)}${c==="leads"&&o.phone?" · "+esc(o.phone):""}`,`<span class="tag ${days(d)<0?"r":"t"}">${days(d)<0?"Overdue "+fdate(d):"Today"}</span>`)),"No follow-ups due.")}</section>
+   <section><h2>Membership visits due</h2>${list(mdue.map(m=>li("memberships",m.id,esc(custName(m.customer)),`${esc(m.plan)} · ${num(m.visits)-num(m.used)} visits left`,`<span class="tag ${days(m.nextVisit)<0?"r":"t"}">${fdate(m.nextVisit)}</span>`)),"No membership visits due in 30 days.")}
+   <h2 class="sec">Renewals coming up</h2>${list(ren.map(m=>li("memberships",m.id,esc(custName(m.customer)),esc(m.plan)+" · "+money(m.price),`<span class="tag">${fdate(m.end)}</span>`)),"No renewals in the next 45 days.")}
+   <h2 class="sec">Overdue invoices</h2>${list(od.map(v=>li("invoices",v.id,"#"+esc(v.number)+" "+esc(custName(v.customer)),"Due "+fdate(v.due),`<b>${money2(itotal(v).bal)}</b>`)),"No overdue invoices.")}
+   ${low.length?`<h2 class="sec">Low stock</h2>${list(low.map(p=>li("pricebook",p.id,esc(p.name),"Reorder at "+num(p.reorder),`<span class="tag r">${num(p.stock)} left</span>`)),"")}`:""}</section>
+  </div>`};
+
+V.book=()=>`<div class="book"><h2>Book a call</h2><p class="note">Fill this in while you're on the phone. It finds the existing customer, or creates a new lead, and puts the job on the board.</p>
+ <form id="bk" class="f">
+  <label class="w">Caller phone or name (searches existing customers)<input id="b_find" autocomplete="off" placeholder="Start typing"></label>
+  <div class="w" id="b_match"></div>
+  <label>Contact name<input id="b_name"></label><label>Business<input id="b_business"></label>
+  <label>Phone<input id="b_phone" type="tel"></label><label>Email<input id="b_email" type="email"></label>
+  <label class="w">Site address<input id="b_address"></label>
+  <label>How did they hear about us?<select id="b_source">${S.settings.sources.map(s=>`<option>${esc(s)}</option>`).join("")}</select></label>
+  <label>Reason for call<select id="b_type">${JOBTYPES.map(s=>`<option>${s}</option>`).join("")}</select></label>
+  <label>Priority<select id="b_pri">${PRIOR.map(s=>`<option>${s}</option>`).join("")}</select></label>
+  <label>Cameras (approx.)<input id="b_cams" type="number" min="0"></label>
+  <label>Date<input id="b_date" type="date"></label><label>Arrival window<select id="b_time"><option value="">Any time</option><option>8–10 AM</option><option>10–12 PM</option><option>12–2 PM</option><option>2–4 PM</option><option>4–6 PM</option></select></label>
+  <label>Technician<select id="b_tech"><option value="">Unassigned</option>${arr("techs").map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("")}</select></label>
+  <label class="w">What's going on? (problem, areas to cover, budget)<textarea id="b_notes"></textarea></label>
+  <input type="hidden" id="b_cid">
+ </form>
+ <div class="acts"><button data-act="b_nobook">Log call, no booking</button><button class="pri" data-act="b_book">Book job</button></div>
+ <h2 class="sec">Recent calls</h2>${list(arr("calls").sort((a,b)=>(b.at||"").localeCompare(a.at||"")).slice(0,12).map(c=>`<li><span><b>${esc(c.name||c.phone||"Caller")}</b><br><small>${esc(c.reason)} · ${esc(c.source)} · ${new Date(c.at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</small></span>${tag(c.booked?"Booked":"Not booked")}</li>`),"No calls logged yet.")}
+ ${(()=>{const cs=arr("calls");const b=cs.filter(c=>c.booked).length;return cs.length?`<p class="note">Booking rate: ${Math.round(b/cs.length*100)}% of ${cs.length} calls.</p>`:""})()}</div>`;
+
+V.dispatch=()=>{
+  const d=UI.day||today();
+  const techs=arr("techs").filter(t=>!t.inactive).sort(sortName);
+  const js=arr("jobs").filter(j=>j.date===d&&jst(j)!=="Cancelled");
+  const cols=[{id:"",name:"Unassigned"},...techs];
+  const un=arr("jobs").filter(j=>jst(j)==="Unscheduled"||(!j.date&&!["Done","Cancelled"].includes(jst(j))));
+  const card=j=>`<div class="card" draggable="true" data-drag="${esc(j.id)}"><div data-ed="jobs" data-id="${esc(j.id)}" style="cursor:pointer"><b>${esc(j.time||"Any time")} · ${esc(j.title||j.type)}</b><small>${esc(custName(j.customer))}</small><small>${esc(who(j.customer)?.address||"")}</small>${j.priority&&j.priority!=="Normal"?tag(j.priority):""} ${tag(jst(j))}${j.confirmedAt?` <span class="tag g">Confirmed</span>`:""}</div>
+   <div class="row">${jst(j)==="Scheduled"?`<button data-js="${esc(j.id)}" data-to="Dispatched">Dispatch</button>`:""}${jst(j)==="Dispatched"?`<button data-js="${esc(j.id)}" data-to="Working">Arrived</button>`:""}${jst(j)==="Working"?`<button data-js="${esc(j.id)}" data-to="Done">Complete</button>`:""}
+   <select data-assign="${esc(j.id)}" aria-label="Technician"><option value="">Unassigned</option>${techs.map(t=>`<option value="${esc(t.id)}" ${t.id===j.techId?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div></div>`;
+  return `<div class="bar"><button data-day="-1" aria-label="Previous day">←</button><input type="date" id="day" value="${d}" style="width:auto"><button data-day="1" aria-label="Next day">→</button><button data-day="0">Today</button><b style="margin-left:6px">${fday(d)}</b><span class="sp" style="flex:1"></span><button class="pri" data-new="jobs">New job</button></div>
+  ${techs.length?"":`<p class="note">Add your technicians on the Team tab to get a column for each one.</p>`}
+  <div class="dbd" style="--n:${cols.length}">${cols.map(c=>{const mine=js.filter(j=>(j.techId||"")===c.id&&(c.id||!tech(j.techId))).sort((a,b)=>(a.time||"").localeCompare(b.time||""));const hrs=mine.reduce((a,j)=>a+num(j.duration||2),0);
+   return `<div class="col" data-drop="${esc(c.id)}"><h3><span>${c.id?`<span class="dot" style="background:${esc(c.color||COLORS[0])}"></span>`:""}${esc(c.name)}</span><small>${mine.length} jobs · ${hrs}h</small></h3>${mine.map(card).join("")||`<p class="note" style="padding:4px">Drop a job here</p>`}</div>`}).join("")}</div>
+  <h2 class="sec">Waiting to be scheduled</h2>${un.length?`<p class="note">Drag onto a technician, or open a job to set its date.</p><div class="col" data-drop="__un" style="min-height:auto">${un.map(card).join("")}</div>`:`<p class="empty">Every job has a date.</p>`}`};
+
+V.pipeline=()=>{
+  const ls=arr("leads").filter(match);
+  return `<div class="bar"><button class="pri" data-new="leads">New lead</button>${search("Search leads")}</div>
+  <div class="board">${STAGES.map(s=>{const c=ls.filter(l=>(l.stage==="Quote sent"?"Estimate sent":l.stage||"New lead")===s).sort((a,b)=>(b.updated||"").localeCompare(a.updated||""));
+   return `<div class="col"><h3>${s}<small>${c.length} · ${money(c.reduce((a,l)=>a+num(l.value),0))}</small></h3>${c.map(l=>`<button class="card" data-ed="leads" data-id="${esc(l.id)}"><b>${esc(l.business||l.name||"Untitled")}</b><small>${esc(l.name&&l.business?l.name:"")}${l.cams?" · "+esc(l.cams)+" cameras":""}</small><small>${esc(l.source||"")}${l.followUp?" · follow up "+fdate(l.followUp):""}</small>${l.value?`<span class="val">${money(l.value)}</span>`:""}</button>`).join("")||`<p class="note" style="padding:4px">None</p>`}</div>`}).join("")}</div>`};
+
+V.customers=()=>{
+  const cs=arr("customers").filter(match).sort(sortName);
+  return `<div class="bar"><button class="pri" data-new="customers">New customer</button>${search("Search name, address, equipment, serial")}${dl?`<button data-act="csv">Export CSV</button>`:""}</div>
+  ${cs.length?`<table class="stack"><thead><tr><th>Customer</th><th>Phone</th><th>Equipment</th><th>Membership</th><th>Balance</th></tr></thead><tbody>${cs.map(c=>{const m=memberOf(c.id);const bal=arr("invoices").filter(v=>v.customer===c.id&&!v.void).reduce((a,v)=>a+itotal(v).bal,0);
+   return `<tr class="click" data-ed="customers" data-id="${esc(c.id)}"><td><b>${esc(c.business||c.name)}</b><br><small class="note">${esc(c.address)}</small></td><td>${esc(c.phone)}</td><td>${(c.eq||[]).length?`${(c.eq||[]).filter(e=>e.type==="Camera").reduce((a,e)=>a+(num(e.qty)||1),0)} cameras`:esc(c.cams?c.cams+" cameras":"")}</td><td>${m?tag("Active")+" "+esc(m.plan):`<span class="tag">None</span>`}</td><td>${bal>0.005?`<b>${money2(bal)}</b>`:""}</td></tr>`}).join("")}</tbody></table>`:`<p class="empty">No customers yet. Book a call, or convert a won lead from the pipeline.</p>`}`};
+
+V.estimates=()=>{
+  const qs=arr("quotes").filter(q=>match({...q,c:custName(q.customer)})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  return `<div class="bar"><button class="pri" data-new="quotes">New estimate</button>${search("Search estimates")}</div>
+  ${qs.length?`<table class="stack"><thead><tr><th>Estimate</th><th>For</th><th>Date</th><th>Status</th><th>Options</th><th>Total</th></tr></thead><tbody>${qs.map(q=>`<tr class="click" data-ed="quotes" data-id="${esc(q.id)}"><td><b>#${esc(q.number||"")} ${esc(q.title||"Estimate")}</b></td><td>${esc(custName(q.customer))}</td><td>${fdate(q.date)}</td><td>${tag(q.status||"Draft")}</td><td>${options(q).length}</td><td><b>${money2(qtotal(q,q.status==="Accepted"?q.chosen:q.recommended??0).total)}</b></td></tr>`).join("")}</tbody></table>`:`<p class="empty">No estimates yet. Build good, better and best options from the pricebook.</p>`}`};
+
+V.jobs=()=>{
+  let js=arr("jobs").filter(j=>match({...j,c:custName(j.customer)}));
+  if(UI.jf==="Open")js=js.filter(j=>!["Done","Cancelled"].includes(jst(j)));
+  if(UI.jf==="Done")js=js.filter(j=>jst(j)==="Done");
+  js.sort((a,b)=>(a.date||"9").localeCompare(b.date||"9"));if(UI.jf==="Done")js.reverse();
+  return `<div class="bar"><button class="pri" data-new="jobs">New job</button><select id="jf" style="width:auto">${["Open","Done","All"].map(o=>`<option ${o===UI.jf?"selected":""}>${o}</option>`).join("")}</select>${search("Search jobs")}</div>
+  ${js.length?`<table class="stack"><thead><tr><th>Date</th><th>Job</th><th>Customer</th><th>Tech</th><th>Status</th></tr></thead><tbody>${js.map(j=>`<tr class="click" data-ed="jobs" data-id="${esc(j.id)}"><td><b>${fdate(j.date)||"No date"}</b> ${esc(j.time)}</td><td>#${esc(j.number||"")} ${esc(j.title||j.type)}<br><small class="note">${esc(j.type)}</small></td><td>${esc(custName(j.customer))}</td><td>${esc(techName(j))}</td><td>${tag(jst(j))}${jst(j)==="Done"&&!arr("invoices").some(v=>v.job===j.id)?` <span class="tag r">Not invoiced</span>`:""}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">No jobs here.</p>`}`};
+
+V.invoices=()=>{
+  let vs=arr("invoices").filter(v=>match({...v,c:custName(v.customer)}));
+  if(UI.inf==="Open")vs=vs.filter(v=>["Unpaid","Partial","Overdue"].includes(invStatus(v)));
+  if(UI.inf==="Paid")vs=vs.filter(v=>invStatus(v)==="Paid");
+  vs.sort((a,b)=>num(b.number)-num(a.number));
+  const ar=arr("invoices").filter(v=>!v.void);
+  const age=[["Current",0],["1–30 days",0],["31–60 days",0],["Over 60",0]];
+  for(const v of ar){const b=itotal(v).bal;if(b<=0.005)continue;const d=v.due?-days(v.due):0;age[d<=0?0:d<=30?1:d<=60?2:3][1]+=b}
+  return `<div class="bar"><button class="pri" data-new="invoices">New invoice</button><select id="inf" style="width:auto">${["Open","Paid","All"].map(o=>`<option ${o===UI.inf?"selected":""}>${o}</option>`).join("")}</select>${search("Search invoices")}</div>
+  <div class="kpis">${age.map((a,i)=>`<div class="kpi ${i>1&&a[1]>0?"warn":""}"><b>${money(a[1])}</b><span>${a[0]}</span></div>`).join("")}</div>
+  ${vs.length?`<table class="stack"><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Due</th><th>Status</th><th>Total</th><th>Balance</th></tr></thead><tbody>${vs.map(v=>{const t=itotal(v);return `<tr class="click" data-ed="invoices" data-id="${esc(v.id)}"><td><b>#${esc(v.number)}</b></td><td>${esc(custName(v.customer))}</td><td>${fdate(v.date)}</td><td>${fdate(v.due)}</td><td>${tag(invStatus(v))}</td><td>${money2(t.total)}</td><td><b>${money2(t.bal)}</b></td></tr>`}).join("")}</tbody></table>`:`<p class="empty">No invoices here.</p>`}`};
+
+V.memberships=()=>{
+  const ms=arr("memberships").filter(m=>match({...m,c:custName(m.customer)})).sort((a,b)=>(a.end||"").localeCompare(b.end||""));
+  const act=ms.filter(m=>m.status==="Active");
+  const arr12=act.reduce((a,m)=>a+(m.billing==="Monthly"?num(m.price)*12:num(m.price)),0);
+  return `<div class="bar"><button class="pri" data-new="memberships">Sell membership</button>${search("Search memberships")}</div>
+  <div class="kpis"><div class="kpi"><b>${act.length}</b><span>active members</span></div><div class="kpi"><b>${money(arr12)}</b><span>recurring revenue per year</span></div><div class="kpi"><b>${act.reduce((a,m)=>a+Math.max(0,num(m.visits)-num(m.used)),0)}</b><span>visits owed to members</span></div></div>
+  ${ms.length?`<table class="stack"><thead><tr><th>Customer</th><th>Plan</th><th>Price</th><th>Visits left</th><th>Next visit</th><th>Renews</th><th>Status</th></tr></thead><tbody>${ms.map(m=>`<tr class="click" data-ed="memberships" data-id="${esc(m.id)}"><td><b>${esc(custName(m.customer))}</b></td><td>${esc(m.plan)}</td><td>${money(m.price)}/${m.billing==="Monthly"?"mo":"yr"}</td><td>${Math.max(0,num(m.visits)-num(m.used))} of ${num(m.visits)}</td><td>${m.nextVisit?`<span class="tag ${days(m.nextVisit)<0?"r":""}">${fdate(m.nextVisit)}</span>`:""}</td><td>${fdate(m.end)}</td><td>${tag(m.status)}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">No memberships yet. Sell a maintenance plan when an install is finished; plans are set on the Setup tab.</p>`}`};
+
+V.pricebook=()=>{
+  const ps=arr("pricebook").filter(match).sort((a,b)=>(a.cat||"").localeCompare(b.cat||"")||(a.name||"").localeCompare(b.name||""));
+  return `<div class="bar"><button class="pri" data-new="pricebook">New item</button>${search("Search pricebook")}</div>
+  <p class="note">Prices, costs and stock are what estimates and invoices pull from. Turn on stock tracking for parts you keep on hand.</p>
+  ${ps.length?`<table class="stack"><thead><tr><th>Item</th><th>Category</th><th>Cost</th><th>Price</th><th>Margin</th><th>Stock</th></tr></thead><tbody>${ps.map(p=>{const m=num(p.price)?((num(p.price)-num(p.cost))/num(p.price)*100):0;return `<tr class="click" data-ed="pricebook" data-id="${esc(p.id)}"><td><b>${esc(p.name)}</b>${p.sku?`<br><small class="note">${esc(p.sku)}</small>`:""}</td><td>${esc(p.cat)}</td><td>${p.cost?money2(p.cost):""}</td><td>${money2(p.price)}</td><td>${p.cost?Math.round(m)+"%":""}</td><td>${p.track?`<span class="tag ${num(p.stock)<=num(p.reorder)?"r":""}">${num(p.stock)}</span>`:""}</td></tr>`}).join("")}</tbody></table>`:`<p class="empty">The pricebook is empty. Add the cameras, recorders and labor rates Protec sells.</p>`}`};
+
+V.team=()=>{
+  const ts=arr("techs").sort(sortName);
+  const since=addDays(today(),-13);
+  return `<div class="bar"><button class="pri" data-new="techs">Add technician</button></div>
+  ${ts.length?`<table class="stack"><thead><tr><th>Name</th><th>Phone</th><th>Role</th><th>Hours, last 2 weeks</th><th>Jobs done</th><th>Revenue</th></tr></thead><tbody>${ts.map(t=>{const js=arr("jobs").filter(j=>j.techId===t.id&&jst(j)==="Done");const h=js.filter(j=>(j.date||"")>=since).reduce((a,j)=>a+hours(j),0);const rev=arr("invoices").filter(v=>!v.void&&js.some(j=>j.id===v.job)).reduce((a,v)=>a+itotal(v).total,0);
+   return `<tr class="click" data-ed="techs" data-id="${esc(t.id)}"><td><span class="dot" style="background:${esc(t.color||COLORS[0])}"></span><b>${esc(t.name)}</b>${t.inactive?" "+tag("Inactive"):""}</td><td>${esc(t.phone)}</td><td>${esc(t.role)}</td><td>${h.toFixed(1)}h${num(t.rate)?` · ${money(h*num(t.rate))} pay`:""}</td><td>${js.length}</td><td>${money(rev)}</td></tr>`}).join("")}</tbody></table>
+  <p class="note">Hours come from the clock-in and clock-out times on each job.</p>`:`<p class="empty">No technicians yet. Add each installer to get dispatch columns and timesheets.</p>`}`};
+
+V.reports=()=>{
+  const n=UI.rmonths,ms=[];const d=new Date();d.setDate(1);for(let i=n-1;i>=0;i--){const x=new Date(d);x.setMonth(d.getMonth()-i);ms.push(ymd(x).slice(0,7))}
+  const pays=arr("invoices").filter(v=>!v.void).flatMap(v=>v.payments||[]);
+  const inv=arr("invoices").filter(v=>!v.void);
+  const mname=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString("en-US",{month:"short",year:"2-digit"});
+  const rev=ms.map(m=>[mname(m),pays.filter(p=>(p.date||"").startsWith(m)).reduce((a,p)=>a+num(p.amount),0)]);
+  const billed=ms.map(m=>[mname(m),inv.filter(v=>(v.date||"").startsWith(m)).reduce((a,v)=>a+itotal(v).total,0)]);
+  const start=ms[0]+"-01";
+  const pi=inv.filter(v=>(v.date||"")>=start);
+  const avg=pi.length?pi.reduce((a,v)=>a+itotal(v).total,0)/pi.length:0;
+  const qs=arr("quotes").filter(q=>(q.date||"")>=start&&["Accepted","Declined","Sent"].includes(q.status));
+  const won=qs.filter(q=>q.status==="Accepted");
+  const srcLeads=S.settings.sources.map(s=>{const L=arr("leads").filter(l=>(l.source||"Other")===s&&(l.created||l.updated||"")>=start);const C=arr("customers").filter(c=>c.source===s);const r=inv.filter(v=>C.some(c=>c.id===v.customer)&&(v.date||"")>=start).reduce((a,v)=>a+itotal(v).total,0);return[s,r,`${L.length} leads${num(S.settings.spend[s])?` · ROI ${(r/(num(S.settings.spend[s])*n)).toFixed(1)}×`:""}`]});
+  const byTech=arr("techs").map(t=>{const js=arr("jobs").filter(j=>j.techId===t.id&&jst(j)==="Done"&&(j.date||"")>=start);return[t.name,inv.filter(v=>js.some(j=>j.id===v.job)).reduce((a,v)=>a+itotal(v).total,0),js.length+" jobs"]});
+  const byType=JOBTYPES.map(t=>[t,arr("jobs").filter(j=>j.type===t&&jst(j)==="Done"&&(j.date||"")>=start).length]);
+  const items={};for(const v of pi)for(const i of v.items||[]){items[i.name]=(items[i.name]||0)+num(i.qty)*num(i.price)}
+  const top=Object.entries(items).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  return `<div class="bar"><label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)">Period<select id="rm" style="width:auto;margin:0">${[3,6,12].map(o=>`<option value="${o}" ${o===n?"selected":""}>Last ${o} months</option>`).join("")}</select></label></div>
+  <div class="kpis"><div class="kpi"><b>${money(rev.reduce((a,r)=>a+r[1],0))}</b><span>collected</span></div><div class="kpi"><b>${money(avg)}</b><span>average ticket (${pi.length} invoices)</span></div><div class="kpi"><b>${qs.length?Math.round(won.length/qs.length*100):0}%</b><span>estimate close rate (${won.length} of ${qs.length})</span></div><div class="kpi"><b>${arr("memberships").filter(m=>m.status==="Active").length}</b><span>active memberships</span></div></div>
+  <div class="two"><section><h2>Collected by month</h2>${hbars(rev)}</section><section><h2>Invoiced by month</h2>${hbars(billed)}</section>
+  <section><h2>Revenue by lead source</h2>${hbars(srcLeads)}<p class="note">Add monthly ad spend per source on the Setup tab to see return on spend.</p></section>
+  <section><h2>Revenue by technician</h2>${hbars(byTech)}</section>
+  <section><h2>Completed jobs by type</h2>${hbars(byType,x=>x)}</section>
+  <section><h2>Top selling items</h2>${hbars(top)}</section></div>`};
+
+V.setup=()=>`<div class="two"><section><h2>Company and tax</h2>
+ <label>Company line on estimates and invoices<input id="s_company" value="${esc(S.settings.company)}"></label>
+ <div class="f" style="margin-top:12px"><label>Sales tax %<input id="s_tax" type="number" step="0.01" value="${esc(S.settings.tax)}"></label><label>Invoice terms (days)<input id="s_terms" type="number" value="${esc(S.settings.terms)}"></label></div>
+ <p class="note">8.35% is a sample rate for Fresno; check the current rate.</p>
+ <h2 class="sec">Automatic messages</h2>
+ ${[["apptReminders","Text customers the day before their appointment"],["membershipReminders","Remind members 2 weeks before a maintenance visit is due"],["overdueReminders","Send pay-link reminders 3, 14 and 30 days after an invoice is due"]].map(([k,l])=>`<label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);margin:6px 0"><input type="checkbox" data-auto="${k}" style="width:22px;min-height:22px" ${(S.settings.automations||{})[k]!==false?"checked":""}> ${l}</label>`).join("")}
+ <label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);margin:6px 0"><input type="checkbox" id="s_ar" style="width:22px;min-height:22px" ${S.settings.autoReply!==false?"checked":""}> Email website leads a thank-you right away</label>
+ <label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);margin:6px 0"><input type="checkbox" id="s_ars" style="width:22px;min-height:22px" ${S.settings.autoReplySms?"checked":""}> Also text them (only if your form asks for consent to texts)</label>
+ <h2 class="sec">Membership plans</h2>${S.settings.plans.map((p,i)=>`<div class="li" style="grid-template-columns:minmax(0,1fr) 90px 70px 44px"><input data-pl="${i}" data-k="name" value="${esc(p.name)}" aria-label="Plan name"><input data-pl="${i}" data-k="price" type="number" value="${esc(p.price)}" aria-label="Price per year"><input data-pl="${i}" data-k="visits" type="number" value="${esc(p.visits)}" aria-label="Visits per year"><button class="del" data-pldel="${i}" aria-label="Remove">✕</button></div>`).join("")}
+ <p class="note">Name · price per year · visits per year. Plan prices are samples.</p><button data-pladd>Add plan</button></section>
+ <section><h2>Lead sources and ad spend</h2>${S.settings.sources.map((s,i)=>`<div class="li" style="grid-template-columns:minmax(0,1fr) 120px 44px"><input data-src="${i}" value="${esc(s)}" aria-label="Source"><input data-spend="${esc(s)}" type="number" placeholder="$/month" value="${esc(S.settings.spend[s]??"")}" aria-label="Monthly spend"><button class="del" data-srcdel="${i}" aria-label="Remove">✕</button></div>`).join("")}<button data-srcadd>Add source</button>
+ <h2 class="sec">Website leads</h2>${ME?.intakeUrl?`<p class="note">Leads from the website contact form arrive here on their own. Gravity Forms sends them to:</p><p><code>${esc(ME.intakeUrl)}</code></p><p class="note">with the header <code>X-Intake-Key</code> set to <code>${esc(ME.intakeKey)}</code>. See SETUP.md for the WordPress plugin.</p>`:""}<p class="note">You can also paste a contact form email here and press Import.</p><textarea id="s_paste" placeholder="Name: …&#10;Phone: …&#10;Email: …&#10;Message: …"></textarea><div class="acts"><button class="pri" data-act="import">Import lead</button></div></section></div>
+ <div class="two sec"><section><h2>Connections</h2>
+ ${[["Stripe card payments",INT.stripe,"Customers pay invoices online; payments are recorded on the invoice automatically."],["Twilio texting",INT.twilio,"Appointment texts, on-my-way, pay links and two-way customer texts."],["SendGrid email",INT.sendgrid,"Estimates, invoices, receipts and lead replies by email."],["Website lead intake",INT.intake,"Contact form submissions become leads."],["QuickBooks Online",INT.qbo&&ME?.qbo?.connected,INT.qbo?(ME?.qbo?.connected?`Connected (${esc(ME.qbo.environment)}). Last sync: ${ME.qbo.lastSync?new Date(ME.qbo.lastSync.at).toLocaleString():"never"}.`:"Keys are set. Connect your company to start syncing."):"Keys not set yet."]].map(([n,on,d])=>`<div class="int"><span><b>${n}</b><br><small class="note">${d}</small></span>${on?tag("Active"):`<span class="tag r">Not set up</span>`}</div>`).join("")}
+ ${ME?.user?.role==="admin"&&INT.qbo?`<div class="acts" style="justify-content:flex-start">${ME?.qbo?.connected?`<button class="pri" data-act="qbo_sync">Sync to QuickBooks now</button><button data-act="qbo_disc">Disconnect</button>`:`<button class="pri" data-act="qbo_connect">Connect QuickBooks</button>`}</div><pre id="qbo_err" class="note" style="white-space:pre-wrap"></pre>`:""}
+ <p class="note">Keys are set in the hosting dashboard, not here. See SETUP.md.</p></section>
+ <section><h2>Staff logins</h2>${ME?.user?.role==="admin"?`<div id="users"><p class="note">Loading…</p></div>
+ <div class="f" style="margin-top:12px"><label>Name<input id="u_name"></label><label>Email<input id="u_email" type="email"></label><label>Role<select id="u_role"><option value="office">Office</option><option value="tech">Technician</option><option value="admin">Admin</option></select></label><label>Temporary password<input id="u_pass" type="text" autocomplete="off"></label></div>
+ <div class="acts" style="justify-content:flex-start"><button data-act="user_add">Add login</button></div>`:""}
+ <h3 style="font-size:15px;margin-top:20px">Change my password</h3><div class="li" style="grid-template-columns:minmax(0,1fr) auto"><input id="u_newpw" type="password" autocomplete="new-password" placeholder="New password (8+ characters)" aria-label="New password"><button data-act="pw">Change</button></div></section></div>`;
+
+/* ---------- forms ---------- */
+const F={
+ leads:[["name","Contact name"],["business","Business"],["phone","Phone","tel"],["email","Email","email"],["address","Site address",,"w"],["stage","Stage","sel",STAGES],["source","Lead source","src"],["cams","Cameras wanted","number"],["value","Estimated value ($)","number"],["followUp","Follow-up date","date"],["notes","Notes (site layout, problem areas, budget)","area",,"w"]],
+ customers:[["name","Contact name"],["business","Business"],["phone","Phone","tel"],["email","Email","email"],["address","Site address",,"w"],["billing","Billing address (if different)",,"w"],["source","Lead source","src"],["installDate","Installed on","date"],["warranty","Warranty ends","date"],["nvr","Recorder model"],["remote","Remote viewing app / login hint"],["gate","Access notes (gate code, contact on site)"],["notes","Notes","area",,"w"]],
+ jobs:[["title","Job title"],["type","Type","sel",JOBTYPES],["customer","Customer","cust"],["priority","Priority","sel",PRIOR],["date","Date","date"],["time","Arrival window"],["duration","Estimated hours","number"],["techId","Technician","tech"],["status","Status","sel",JOBST],["clockIn","Clocked in","datetime-local"],["clockOut","Clocked out","datetime-local"],["summary","Work done (shows on invoice)","area",,"w"],["notes","Internal notes","area",,"w"]],
+ memberships:[["customer","Customer","cust"],["plan","Plan","plan"],["price","Price","number"],["billing","Billing","sel",BILL],["start","Start date","date"],["end","Renews on","date"],["visits","Visits included","number"],["used","Visits used","number"],["nextVisit","Next visit","date"],["status","Status","sel",MST],["autoRenew","Auto-renew","sel",["Yes","No"]],["notes","Notes","area",,"w"]],
+ pricebook:[["name","Item name",,"w"],["cat","Category","sel",CATS],["sku","SKU / model"],["cost","Your cost","number"],["price","Selling price","number"],["unit","Unit (each, hour, drop)"],["taxable","Taxable","sel",["Yes","No"]],["track","Track stock","sel",["No","Yes"]],["stock","On hand","number"],["reorder","Reorder at","number"],["desc","Description shown to customers","area",,"w"]],
+ techs:[["name","Name"],["phone","Phone","tel"],["email","Email","email"],["role","Role (installer, lead tech)"],["rate","Hourly pay rate","number"],["color","Board color","sel",COLORS],["skills","Skills / certifications",,"w"],["inactive","Status","sel",["","Inactive"]]],
+};
+const TITLES={leads:"lead",customers:"customer",quotes:"estimate",jobs:"job",invoices:"invoice",memberships:"membership",pricebook:"pricebook item",techs:"technician"};
+const BOOL={taxable:1,track:1,autoRenew:1};
+
+function custOptions(sel){const cs=[...arr("customers"),...arr("leads").filter(l=>!l.converted)];return `<option value="">Choose…</option>`+cs.sort(sortName).map(c=>`<option value="${esc(c.id)}" ${c.id===sel?"selected":""}>${esc(c.business||c.name)}${S.leads[c.id]?" (lead)":""}</option>`).join("")}
+function field([k,l,t,o,w],d){let v=d[k]??"";if(BOOL[k])v=v===true||v==="Yes"?"Yes":"No";if(k==="inactive")v=v?"Inactive":"";const cls=w?` class="w"`:"";
+ if(t==="sel")return `<label${cls}>${l}<select id="f_${k}">${o.map(x=>`<option value="${esc(x)}" ${x===v?"selected":""}>${esc(x||(k==="inactive"?"Active":k==="color"?"":x))}${k==="color"?["Teal","Red","Purple","Green","Orange","Blue","Plum"][COLORS.indexOf(x)]:""}</option>`).join("")}</select></label>`;
+ if(t==="src")return field([k,l,"sel",[...new Set([...S.settings.sources,...(v?[v]:[])])],w],d);
+ if(t==="plan")return field([k,l,"sel",[...new Set([...S.settings.plans.map(p=>p.name),...(v?[v]:[])])],w],d);
+ if(t==="cust")return `<label${cls}>${l}<select id="f_${k}">${custOptions(v)}</select></label>`;
+ if(t==="tech")return `<label${cls}>${l}<select id="f_${k}"><option value="">Unassigned</option>${arr("techs").map(x=>`<option value="${esc(x.id)}" ${x.id===v?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`;
+ if(t==="area")return `<label${cls}>${l}<textarea id="f_${k}">${esc(v)}</textarea></label>`;
+ return `<label${cls}>${l}<input id="f_${k}" type="${t||"text"}" ${t==="number"?'step="any"':""} value="${esc(v)}"></label>`}
+function readForm(){const{col,d}=editing;for(const[k,,t]of F[col]||[]){const e=$("f_"+k);if(!e)continue;let v=e.value;if(BOOL[k])v=v==="Yes";if(t==="number"&&v!=="")v=num(v);d[k]=v}if(col==="customers")readEq();return d}
+
+function defaults(col){const t=today();
+ if(col==="leads")return{stage:"New lead",source:"Website form",followUp:t,created:new Date().toISOString()};
+ if(col==="customers")return{eq:[],source:"Phone call"};
+ if(col==="jobs")return{type:"Install",status:"Scheduled",priority:"Normal",date:t,duration:2,number:nextNum("jobs","number",1001)};
+ if(col==="quotes")return{title:"Camera system",date:t,status:"Draft",taxable:true,number:nextNum("quotes","number",2001),followUp:addDays(t,3),recommended:1,options:[{name:"Good",items:[]},{name:"Better",items:[]},{name:"Best",items:[]}],notes:"Includes Gold Star extended warranty, phone remote viewing setup and lifetime tech support."};
+ if(col==="invoices")return{date:t,due:addDays(t,num(S.settings.terms)||30),items:[],payments:[],taxable:true,number:nextNum("invoices","number",5001)};
+ if(col==="memberships"){const p=S.settings.plans[0]||{name:"Plan",price:0,visits:1};return{plan:p.name,price:p.price,visits:p.visits,used:0,billing:"Annual",start:t,end:addMonths(t,12),nextVisit:addMonths(t,p.visits>1?6:12),status:"Active",autoRenew:true}}
+ if(col==="pricebook")return{cat:"Cameras",taxable:true,track:false,unit:"each"};
+ if(col==="techs")return{color:COLORS[arr("techs").length%COLORS.length]};
+ return{}}
+
+function open(col,id,draft){
+ const isNew=!id||!S[col][id];
+ const base=draft||(isNew?{id:id||uid(),...defaults(col)}:structuredClone(S[col][id]));
+ if(!base.id)base.id=uid();
+ editing={col,id:base.id,isNew,d:base};
+ if(col==="quotes")quoteEditor();
+ else if(col==="invoices")invoiceEditor();
+ else if(col==="customers"&&!isNew&&!draft)customerProfile();
+ else formEditor();
+ $("ov").classList.add("on");
+ setTimeout(()=>$("dlg").querySelector("input,select,button")?.focus(),30);
+}
+function formEditor(){
+ const{col,d,isNew}=editing;
+ let extra="";
+ if(col==="leads"&&!isNew)extra=`<button data-act="convert">${d.converted?"Open customer":"Convert to customer"}</button><button data-act="quote">New estimate</button><button data-act="job">Book site walk</button>`;
+ if(col==="customers")extra=isNew?"":`<button data-act="profile">Back to profile</button>`;
+ if(col==="jobs"&&!isNew)extra=`<button data-act="clock">${d.clockIn&&!d.clockOut?"Clock out":"Clock in"}</button><button data-act="toinv">${arr("invoices").some(v=>v.job===d.id)?"Open invoice":"Create invoice"}</button>${INT.twilio?`<button data-act="j_confirm">Text confirmation</button><button data-act="j_omw">Text on my way</button>${jst(d)==="Done"?`<button data-act="j_review">Text review request</button>`:""}`:(jst(d)==="Done"?`<button data-act="review">Copy review request</button>`:"")}`;
+ if(col==="memberships"&&!isNew)extra=`<button data-act="mvisit">Schedule visit</button><button data-act="renew">Renew + invoice</button>`;
+ if(col==="pricebook"&&!isNew)extra=`<button data-act="restock">Received stock</button>`;
+ $("dlg").innerHTML=`<h2>${isNew?"New ":"Edit "}${TITLES[col]}</h2><form id="ef" class="f">${F[col].map(f=>field(f,d)).join("")}${col==="customers"?eqEditor():""}</form>
+ ${col==="jobs"&&!isNew?jobLinks(d):""}
+ <div class="acts">${isNew?"":`<button class="del" data-act="delete">Delete</button>`}${extra}<span class="sp"></span><button data-act="close">Cancel</button><button class="pri" data-act="save">Save</button></div>`;
+}
+function jobLinks(j){const q=arr("quotes").filter(x=>x.job===j.id||(x.customer===j.customer&&x.status==="Accepted"&&!x.job));const c=who(j.customer);
+ return `<p class="note" style="margin-top:12px">${c?`${esc(c.phone||"")}${c.address?" · "+esc(c.address):""}${c.gate?" · Access: "+esc(c.gate):""}`:""}${memberOf(j.customer)?" · Member: "+esc(memberOf(j.customer).plan):""}${hours(j)?` · ${hours(j).toFixed(1)}h on site`:""}</p>`}
+
+/* customer profile with history */
+function customerProfile(){
+ const c=editing.d,cid=c.id,P=UI.ptab;
+ const js=arr("jobs").filter(j=>j.customer===cid).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ const qs=arr("quotes").filter(q=>q.customer===cid);
+ const vs=arr("invoices").filter(v=>v.customer===cid).sort((a,b)=>num(b.number)-num(a.number));
+ const ms=arr("memberships").filter(m=>m.customer===cid);
+ const bal=vs.filter(v=>!v.void).reduce((a,v)=>a+itotal(v).bal,0);
+ const life=vs.filter(v=>!v.void).reduce((a,v)=>a+itotal(v).paid,0);
+ const tabs=[["info","Details"],["eq",`Equipment (${(c.eq||[]).length})`],["jobs",`Jobs (${js.length})`],["est",`Estimates (${qs.length})`],["inv",`Invoices (${vs.length})`],["mem",`Memberships (${ms.length})`],["msg",`Messages (${arr("messages").filter(x=>x.customer===cid).length})`]];
+ let body="";
+ if(P==="info")body=`<div class="f">${[["Contact",c.name],["Phone",c.phone],["Email",c.email],["Site",c.address],["Billing",c.billing],["Recorder",c.nvr],["Remote viewing",c.remote],["Access",c.gate],["Installed",fdate(c.installDate)],["Warranty ends",fdate(c.warranty)],["Lead source",c.source]].filter(r=>r[1]).map(r=>`<div><label>${r[0]}</label>${esc(r[1])}</div>`).join("")}${c.notes?`<div class="w"><label>Notes</label>${esc(c.notes).replace(/\n/g,"<br>")}</div>`:""}</div>`;
+ if(P==="eq")body=(c.eq||[]).length?`<table class="stack"><thead><tr><th>Type</th><th>Model</th><th>Serial</th><th>Location</th><th>Warranty</th></tr></thead><tbody>${c.eq.map(e=>`<tr><td>${esc(e.type)}${num(e.qty)>1?" ×"+num(e.qty):""}</td><td>${esc(e.model)}</td><td>${esc(e.serial)}</td><td>${esc(e.loc)}</td><td>${e.warranty?(days(e.warranty)<0?tag("Expired"):`<span class="tag g">${fdate(e.warranty)}</span>`):""}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">No equipment recorded. Press Edit to add cameras, recorders and drives with serial numbers.</p>`;
+ if(P==="jobs")body=list(js.map(j=>li("jobs",j.id,`#${esc(j.number||"")} ${esc(j.title||j.type)}`,`${fdate(j.date)} · ${esc(techName(j))}`,tag(jst(j)))),"No jobs yet.");
+ if(P==="est")body=list(qs.map(q=>li("quotes",q.id,`#${esc(q.number||"")} ${esc(q.title)}`,fdate(q.date),tag(q.status||"Draft"))),"No estimates yet.");
+ if(P==="inv")body=list(vs.map(v=>li("invoices",v.id,"#"+esc(v.number),fdate(v.date)+" · "+money2(itotal(v).total),tag(invStatus(v)))),"No invoices yet.");
+ if(P==="msg"){const mm=arr("messages").filter(x=>x.customer===cid).sort((a,b)=>(a.at||"").localeCompare(b.at||""));
+  for(const x of mm)if(x.unread){x.unread=false;save("messages",x,1)}
+  body=`<div class="msgs">${mm.map(x=>`<div class="bub ${x.direction==="in"?"":"out"}">${x.subject?`<b>${esc(x.subject)}</b>\n`:""}${esc(x.body)}<small>${x.channel==="email"?"Email":"Text"} · ${new Date(x.at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}${x.status&&x.direction!=="in"?" · "+esc(x.status):""}${x.user?" · "+esc(x.user):""}</small></div>`).join("")||`<p class="empty">No messages yet.</p>`}</div>
+  <div class="li" style="grid-template-columns:110px minmax(0,1fr) auto;margin-top:10px"><select id="sms_ch" aria-label="Send by"><option value="sms">Text</option><option value="email">Email</option></select><input id="sms_body" placeholder="Write a message" aria-label="Message"><button class="pri" data-act="sms_send">Send</button></div>`}
+ if(P==="mem")body=list(ms.map(m=>li("memberships",m.id,esc(m.plan),`Renews ${fdate(m.end)}`,tag(m.status))),"Not a member yet.");
+ $("dlg").innerHTML=`<h2>${esc(c.business||c.name)}</h2><p class="note">${[c.address,c.phone,c.email].filter(Boolean).map(esc).join(" · ")}</p>
+ <div class="kpis" style="margin:14px 0"><div class="kpi"><b>${money(life)}</b><span>lifetime paid</span></div><div class="kpi ${bal>0.005?"warn":""}"><b>${money2(bal)}</b><span>balance due</span></div><div class="kpi"><b>${memberOf(cid)?"Member":"No plan"}</b><span>${esc(memberOf(cid)?.plan||"Offer a membership")}</span></div></div>
+ <div class="tabs">${tabs.map(t=>`<button data-ptab="${t[0]}" aria-pressed="${t[0]===P}">${t[1]}</button>`).join("")}</div>${body}
+ <div class="acts"><button class="del" data-act="delete">Delete</button><button data-act="job">New job</button><button data-act="quote">New estimate</button><button data-act="newinv">New invoice</button>${memberOf(cid)?"":`<button data-act="sellm">Sell membership</button>`}<span class="sp"></span><button data-act="close">Close</button><button class="pri" data-act="editc">Edit</button></div>`;
+}
+function eqEditor(){const eq=editing.d.eq||[];return `<div class="w"><label>Installed equipment</label><div id="eqs">${eq.map((e,i)=>`<div class="eq"><select data-eq="${i}" data-k="type" aria-label="Type">${EQTYPES.map(t=>`<option ${t===e.type?"selected":""}>${t}</option>`).join("")}</select><input data-eq="${i}" data-k="model" placeholder="Model" value="${esc(e.model)}"><input data-eq="${i}" data-k="serial" placeholder="Serial" value="${esc(e.serial)}"><input data-eq="${i}" data-k="loc" placeholder="Location" value="${esc(e.loc)}"><input data-eq="${i}" data-k="warranty" type="date" aria-label="Warranty ends" value="${esc(e.warranty)}"><button type="button" class="del" data-eqdel="${i}" aria-label="Remove">✕</button></div>`).join("")}</div><button type="button" data-eqadd>Add equipment</button></div>`}
+function readEq(){const eq=editing.d.eq||(editing.d.eq=[]);document.querySelectorAll("[data-eq]").forEach(e=>{const r=eq[+e.dataset.eq];if(r)r[e.dataset.k]=e.value})}
+
+/* line items editor shared by estimates and invoices */
+function itemRows(items,key){return (items||[]).map((it,i)=>`<div class="li"><input data-li="${key}" data-i="${i}" data-k="name" value="${esc(it.name)}" aria-label="Item"><input data-li="${key}" data-i="${i}" data-k="qty" type="number" step="any" min="0" value="${esc(it.qty)}" aria-label="Quantity"><input data-li="${key}" data-i="${i}" data-k="price" type="number" step="0.01" value="${esc(it.price)}" aria-label="Unit price"><span class="t">${money2(num(it.qty)*num(it.price))}</span><button class="del" data-lidel="${key}" data-i="${i}" aria-label="Remove line">✕</button></div>`).join("")||`<p class="note">No items yet.</p>`}
+function pbSelect(key){const ps=arr("pricebook").sort((a,b)=>(a.cat||"").localeCompare(b.cat||"")||(a.name||"").localeCompare(b.name||""));return `<select data-liadd="${key}" aria-label="Add item"><option value="">Add from pricebook…</option>${CATS.map(c=>{const g=ps.filter(p=>(p.cat||"Accessories")===c);return g.length?`<optgroup label="${c}">${g.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} — ${money2(p.price)}</option>`).join("")}</optgroup>`:""}).join("")}<option value="custom">Custom line</option></select>`}
+const itemsOf=key=>key==="inv"?editing.d.items:options(editing.d)[+key].items;
+
+function quoteEditor(){
+ const q=editing.d;if(!q.options){q.options=options(q);delete q.items}
+ $("dlg").innerHTML=`<h2>${editing.isNew?"New":"Edit"} estimate #${esc(q.number||"")}</h2>
+ <div class="f"><label>Title<input id="qt" value="${esc(q.title)}"></label><label>For<select id="qc">${custOptions(q.customer)}</select></label><label>Date<input id="qd" type="date" value="${esc(q.date)}"></label><label>Status<select id="qs">${QST.map(s=>`<option ${s===q.status?"selected":""}>${s}</option>`).join("")}</select></label><label>Follow up on<input id="qf" type="date" value="${esc(q.followUp)}"></label></div>
+ <h3 style="margin:18px 0 8px;font-size:15px">Options for the customer to choose from</h3>
+ <div class="opts">${q.options.map((o,i)=>{const t=qtotal(q,i);return `<div class="opt ${q.status==="Accepted"&&q.chosen===i?"sel":""}"><div class="bar" style="margin-bottom:8px"><input data-on="${i}" value="${esc(o.name)}" aria-label="Option name" style="font-weight:600">${q.options.length>1?`<button class="del" data-odel="${i}" aria-label="Remove option">✕</button>`:""}</div>${itemRows(o.items,i)}<div style="margin-top:6px">${pbSelect(i)}</div><div class="tot" data-ot="${i}">${money2(t.sub)} + tax ${money2(t.tax)}<br><b>${money2(t.total)}</b></div>
+ <div class="row" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><label style="display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px"><input type="radio" name="rec" data-rec="${i}" ${num(q.recommended)===i?"checked":""} style="width:20px;min-height:20px"> Recommended</label><button data-accept="${i}">Customer picked this</button></div></div>`}).join("")}</div>
+ ${q.options.length<4?`<button data-oadd style="margin-top:10px">Add option</button>`:""}
+ <label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);margin-top:12px"><input id="qtax" type="checkbox" style="width:22px;min-height:22px" ${q.taxable!==false?"checked":""}> Charge sales tax (${esc(S.settings.tax)}%) on taxable items</label>
+ <label class="w" style="margin-top:10px">Notes for the customer (warranty, timeline)<textarea id="qn">${esc(q.notes||"")}</textarea></label>
+ <div class="acts">${editing.isNew?"":`<button class="del" data-act="delete">Delete</button>`}${editing.isNew?"":`<button data-act="q_sms">Text to customer</button><button data-act="q_email">Email to customer</button><button data-act="q_link">Copy approval link</button>`}<button data-act="copy">Copy as text</button><button data-act="dlq">Print</button><span class="sp"></span><button data-act="close">Cancel</button><button class="pri" data-act="save">Save</button></div>`;
+}
+function readQuote(){const q=editing.d;if(!$("qt"))return q;q.title=$("qt").value;q.customer=$("qc").value;q.date=$("qd").value;q.status=$("qs").value;q.followUp=$("qf").value;q.taxable=$("qtax").checked;q.notes=$("qn").value;document.querySelectorAll("[data-on]").forEach(e=>q.options[+e.dataset.on].name=e.value);return q}
+
+function invoiceEditor(){
+ const v=editing.d,t=itotal(v),st=invStatus(v);
+ $("dlg").innerHTML=`<h2>Invoice #${esc(v.number)} ${tag(st)}</h2>
+ <div class="f"><label>Customer<select id="vc">${custOptions(v.customer)}</select></label><label>Date<input id="vd" type="date" value="${esc(v.date)}"></label><label>Due<input id="vdue" type="date" value="${esc(v.due)}"></label><label>Discount ($)<input id="vdisc" type="number" step="0.01" value="${esc(v.discount||"")}"></label></div>
+ ${v.job&&S.jobs[v.job]?`<p class="note">From job #${esc(S.jobs[v.job].number||"")} ${esc(S.jobs[v.job].title||"")}</p>`:""}
+ <h3 style="margin:18px 0 8px;font-size:15px">Items</h3>${itemRows(v.items,"inv")}<div style="margin-top:6px">${pbSelect("inv")}</div>
+ <label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);margin-top:12px"><input id="vtax" type="checkbox" style="width:22px;min-height:22px" ${v.taxable!==false?"checked":""}> Charge sales tax (${esc(S.settings.tax)}%)</label>
+ <div class="tot" id="vtot">Subtotal ${money2(t.sub)} · Tax ${money2(t.tax)}${num(v.discount)?" · Discount −"+money2(v.discount):""}<br><b>Total ${money2(t.total)}</b><br>Paid ${money2(t.paid)} · <b>Balance ${money2(t.bal)}</b></div>
+ <h3 style="margin:18px 0 8px;font-size:15px">Payments</h3>${list((v.payments||[]).map((p,i)=>`<li><span><b>${money2(p.amount)}</b> ${esc(p.method)}<br><small>${fdate(p.date)}${p.ref?" · "+esc(p.ref):""}</small></span><button class="del" data-pdel="${i}" aria-label="Remove payment">✕</button></li>`),"No payments recorded.")}
+ <div class="li" style="grid-template-columns:110px 130px minmax(0,1fr) auto;margin-top:8px"><input id="pa" type="number" step="0.01" placeholder="Amount" value="${t.bal>0?t.bal.toFixed(2):""}" aria-label="Payment amount"><select id="pm" aria-label="Method">${PAYM.map(m=>`<option>${m}</option>`).join("")}</select><input id="pr" placeholder="Check # or reference" aria-label="Reference"><button data-act="pay">Record payment</button></div>
+ <label class="w" style="margin-top:10px">Notes on invoice<textarea id="vn">${esc(v.notes||"")}</textarea></label>
+ <label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);margin-top:10px"><input id="vvoid" type="checkbox" style="width:22px;min-height:22px" ${v.void?"checked":""}> Void this invoice</label>
+ <div class="acts">${editing.isNew?"":`<button class="del" data-act="delete">Delete</button>`}<button data-act="v_sms">Text with pay link</button><button data-act="v_email">Email with pay link</button><button data-act="v_link">Copy pay link</button><button data-act="copy">Copy as text</button><button data-act="dlv">Print</button>${v.stocked?"":`<button data-act="stock">Take items from stock</button>`}<span class="sp"></span><button data-act="close">Cancel</button><button class="pri" data-act="save">Save</button></div>`;
+}
+function readInv(){const v=editing.d;if(!$("vc"))return v;v.customer=$("vc").value;v.date=$("vd").value;v.due=$("vdue").value;v.discount=num($("vdisc").value)||0;v.taxable=$("vtax").checked;v.notes=$("vn").value;v.void=$("vvoid").checked;return v}
+
+function readAny(){const c=editing.col;if(c==="quotes")return readQuote();if(c==="invoices")return readInv();if($("ef"))return readForm();return editing.d}
+function close(){$("ov").classList.remove("on");editing=null;UI.ptab="info"}
+
+/* ---------- documents ---------- */
+function docText(kind,o){
+ const c=who(o.customer)||{};const L=[`${S.settings.company}`,"",`${kind==="q"?"ESTIMATE":"INVOICE"} #${o.number||""}${kind==="q"?" — "+o.title:""}`,`For: ${c.business||c.name||""}${c.name&&c.business?" ("+c.name+")":""}`];
+ if(c.address)L.push("Site: "+c.address);L.push("Date: "+fdate(o.date));if(kind==="v"&&o.due)L.push("Due: "+fdate(o.due));L.push("");
+ const block=items=>items.map(i=>`  ${num(i.qty)} × ${i.name} @ ${money2(i.price)} = ${money2(num(i.qty)*num(i.price))}`);
+ if(kind==="q"){options(o).forEach((op,i)=>{const t=qtotal(o,i);L.push(`${op.name.toUpperCase()}${num(o.recommended)===i?" (recommended)":""}`,...block(op.items),`  Total with tax: ${money2(t.total)}`,"")})}
+ else{const t=itotal(o);const j=S.jobs[o.job];if(j?.summary)L.push("Work done: "+j.summary,"");L.push(...block(o.items),"",`Subtotal: ${money2(t.sub)}`,`Sales tax: ${money2(t.tax)}`);if(num(o.discount))L.push(`Discount: -${money2(o.discount)}`);L.push(`Total: ${money2(t.total)}`,`Paid: ${money2(t.paid)}`,`Balance due: ${money2(t.bal)}`,"")}
+ if(o.notes)L.push(o.notes);return L.join("\n")}
+function docHtml(kind,o){const t=docText(kind,o);return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${kind==="q"?"Estimate":"Invoice"} ${esc(o.number)}</title><style>body{font:15px/1.5 Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#111}pre{white-space:pre-wrap;font:inherit}</style></head><body><pre>${esc(t)}</pre></body></html>`}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast("Copied, paste it into an email or text")}catch(e){toast("Copy was blocked by the browser")}}
+function download(name,data){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:name.endsWith(".csv")?"text/csv":"text/html"}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+function printDoc(html){const w=window.open("","_blank");if(!w)return toast("Allow pop-ups to print");w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),300)}
+async function sendVia(kind,id,channel){try{const d=await api(`${kind}/${encodeURIComponent(id)}/send`,{method:"POST",body:{channel}});const o=d.invoice||d.quote;if(o){S[kind][o.id]=o;Object.assign(editing?.d||{},{payToken:o.payToken,publicToken:o.publicToken,status:o.status})}toast(channel==="email"?"Email sent":"Text sent");return d}catch(e){toast(e.message)}}
+async function linkFor(kind,id){try{const d=await api(`${kind}/${encodeURIComponent(id)}/link`,{method:"POST",body:{}});const o=d.invoice||d.quote;if(o)S[kind][o.id]=o;await copyText(d.url);return d.url}catch(e){toast(e.message)}}
+
+/* ---------- actions ---------- */
+async function act(a,el){
+ if(a==="b_book"||a==="b_nobook")return book(a==="b_book");
+ if(a==="import")return importLead();
+ if(a==="csv")return exportCsv();
+ if(a==="logout"){await api("auth/logout",{method:"POST"}).catch(()=>{});location.reload();return}
+ if(a==="qbo_connect"){try{const d=await api("qbo/connect");location.href=d.url}catch(e){toast(e.message)}return}
+ if(a==="qbo_sync"){toast("Syncing with QuickBooks…");try{const d=await api("qbo/sync",{method:"POST"});toast(`QuickBooks: ${d.customers} customers, ${d.invoices} invoices synced${d.errors.length?", "+d.errors.length+" problems":""}`);if(d.errors.length)$("qbo_err").textContent=d.errors.join("\n");loadMe()}catch(e){toast(e.message)}return}
+ if(a==="qbo_disc"){await api("qbo/disconnect",{method:"POST"});loadMe();return}
+ if(a==="user_add"){try{await api("users",{method:"POST",body:{email:$("u_email").value,name:$("u_name").value,role:$("u_role").value,password:$("u_pass").value}});toast("Login created");loadUsers()}catch(e){toast(e.message)}return}
+ if(a==="user_del"){if(!el.dataset.sure){el.dataset.sure=1;el.textContent="Tap again";return}await api("users/"+el.dataset.id,{method:"DELETE"}).catch(e=>toast(e.message));loadUsers();return}
+ if(a==="pw"){try{await api("users/"+ME.id,{method:"PUT",body:{password:$("u_newpw").value}});toast("Password changed. Sign in again.");setTimeout(()=>location.reload(),1200)}catch(e){toast(e.message)}return}
+ if(a==="sms_send"){const c=editing&&who(editing.d.id);const body=$("sms_body").value.trim();if(!body)return;try{await api("send",{method:"POST",body:{channel:$("sms_ch").value,to:$("sms_ch").value==="email"?c.email:c.phone,body,subject:"Message from Protec Security",customer:c.id}});toast("Sent");$("sms_body").value="";pull()}catch(e){toast(e.message)}return}
+ if(!editing)return;
+ const{col}=editing;const d=readAny();
+ if(a==="close")return close();
+ if(a==="save"){if(["leads","customers"].includes(col)&&!d.name&&!d.business)return toast("Add a name or business");if(col==="techs"&&!d.name)return toast("Add a name");if(col==="pricebook"&&!d.name)return toast("Add an item name");
+  if(col==="memberships"&&!d.customer)return toast("Choose a customer");
+  if(col==="jobs"&&d.date&&jst(d)==="Unscheduled")d.status="Scheduled";if(col==="jobs"&&!d.date&&jst(d)==="Scheduled")d.status="Unscheduled";
+  if(col==="quotes"&&d.status==="Sent"){const l=S.leads[d.customer];if(l&&["New lead","Site walk"].includes(l.stage)){l.stage="Estimate sent";l.value=qtotal(d,d.recommended??0).total;save("leads",l,1)}}
+  await save(col,d);if(col==="customers"){editing.isNew=false;UI.ptab="info";customerProfile();toast("Saved");return}close();toast("Saved");return}
+ if(a==="delete"){const b=el;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to delete";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Delete"}},3000);return}await remove(col,d.id);close();toast("Deleted");return}
+ if(a==="editc"){formEditor();return}
+ if(a==="profile"){editing.d=structuredClone(S.customers[d.id]||d);customerProfile();return}
+ if(a==="copy")return copyText(docText(col==="quotes"?"q":"v",d));
+ if(a==="dlq")return printDoc(docHtml("q",d));
+ if(a==="dlv")return printDoc(docHtml("v",d));
+ if(["q_sms","q_email","q_link","v_sms","v_email","v_link"].includes(a)){const kind=a[0]==="q"?"quotes":"invoices";if(!d.customer)return toast("Choose a customer first");await save(kind,d,1);editing.isNew=false;
+  if(a.endsWith("link"))await linkFor(kind,d.id);else await sendVia(kind,d.id,a.endsWith("email")?"email":"sms");
+  if(S[kind][d.id])editing.d={...structuredClone(S[kind][d.id]),...{}};return kind==="quotes"?quoteEditor():invoiceEditor()}
+ if(["j_confirm","j_omw","j_review"].includes(a)){await save("jobs",d,1);editing.isNew=false;const kind={j_confirm:"confirm",j_omw:"onMyWay",j_review:"review"}[a];try{await api(`jobs/${encodeURIComponent(d.id)}/notify`,{method:"POST",body:{kind}});toast("Text sent")}catch(e){toast(e.message)}return}
+ if(a==="convert"){
+  if(d.converted&&S.customers[d.converted]){await save("leads",d,1);return open("customers",d.converted)}
+  const cid=uid();const c={id:cid,name:d.name,business:d.business,phone:d.phone,email:d.email,address:d.address,source:d.source,notes:d.notes,eq:[],created:new Date().toISOString()};
+  d.stage="Won";d.converted=cid;await save("leads",d,1);
+  for(const k of["quotes","jobs","invoices","memberships"])for(const x of arr(k))if(x.customer===d.id){x.customer=cid;await save(k,x,1)}
+  await save("customers",c);toast("Converted to customer");return open("customers",cid)}
+ const cust=col==="customers"?d.id:col==="leads"?(d.converted||d.id):d.customer;
+ if(a==="quote"){if(col!=="customers")await save(col,d,1);return open("quotes",null,{id:uid(),...defaults("quotes"),customer:cust})}
+ if(a==="job"){if(col!=="customers")await save(col,d,1);return open("jobs",null,{id:uid(),...defaults("jobs"),customer:cust,type:col==="leads"?"Site walk":"Service call",title:(col==="leads"?"Site walk at ":"Service at ")+(d.business||d.name||"")})}
+ if(a==="newinv")return open("invoices",null,{id:uid(),...defaults("invoices"),customer:cust});
+ if(a==="sellm")return open("memberships",null,{id:uid(),...defaults("memberships"),customer:cust});
+ if(a==="clock"){const now=new Date();const loc=ymd(now)+"T"+pad(now.getHours())+":"+pad(now.getMinutes());if(d.clockIn&&!d.clockOut){d.clockOut=loc;if(jst(d)==="Working")d.status="Done"}else{d.clockIn=loc;d.clockOut="";d.status="Working"}await save("jobs",d);formEditor();toast(d.clockOut?"Clocked out":"Clocked in");return}
+ if(a==="toinv"){await save("jobs",d,1);const ex=arr("invoices").find(v=>v.job===d.id);if(ex)return open("invoices",ex.id);
+  const q=arr("quotes").find(x=>x.job===d.id)||arr("quotes").find(x=>x.customer===d.customer&&x.status==="Accepted"&&!x.invoiced);
+  const items=q?structuredClone(options(q)[q.chosen??0].items):[];
+  if(!q&&hours(d)){const lab=arr("pricebook").find(p=>p.cat==="Labor");items.push({name:lab?.name||"Labor (per hour)",qty:+hours(d).toFixed(2),price:num(lab?.price)||95,taxable:false})}
+  const m=memberOf(d.customer);
+  const v={id:uid(),...defaults("invoices"),customer:d.customer,job:d.id,items,notes:(d.summary||"")+(m?`\nMember of ${m.plan}.`:"")};
+  if(q){q.invoiced=v.id;save("quotes",q,1)}
+  return open("invoices",null,v)}
+ if(a==="review"){const c=who(d.customer)||{};return copyText(`Hi ${c.name||"there"}, thanks for choosing Protec Security today! If you're happy with the work, would you leave us a quick Google review? It really helps a local business. — Protec Security (559) 259-0745`)}
+ if(a==="pay"){const amt=num($("pa").value);if(!amt)return toast("Enter an amount");(d.payments||(d.payments=[])).push({id:uid(),amount:amt,method:$("pm").value,ref:$("pr").value,date:today()});await save("invoices",d,1);editing.isNew=false;invoiceEditor();toast("Payment recorded");return}
+ if(a==="stock"){let n=0;for(const it of d.items){const p=arr("pricebook").find(p=>p.track&&p.name===it.name);if(p){p.stock=num(p.stock)-num(it.qty);await save("pricebook",p,1);n++}}d.stocked=true;await save("invoices",d,1);invoiceEditor();toast(n?`Stock updated for ${n} items`:"None of these items track stock");return}
+ if(a==="restock"){const box=$("f_stock");box.focus();box.select();toast("Type the new on-hand count, then Save");return}
+ if(a==="mvisit"){await save("memberships",d,1);return open("jobs",null,{id:uid(),...defaults("jobs"),type:"Maintenance visit",customer:d.customer,date:d.nextVisit||today(),title:"Maintenance visit: "+(d.plan||""),membership:d.id,duration:1.5})}
+ if(a==="renew"){d.start=d.end||today();d.end=addMonths(d.start,12);d.used=0;d.status="Active";await save("memberships",d,1);
+  return open("invoices",null,{id:uid(),...defaults("invoices"),customer:d.customer,items:[{name:`${d.plan} membership, ${fdate(d.start)} to ${fdate(d.end)}`,qty:1,price:num(d.price)*(d.billing==="Monthly"?12:1),taxable:false}]})}
+}
+
+async function book(doBook){
+ const g=k=>$("b_"+k)?.value?.trim()||"";
+ if(!g("name")&&!g("business")&&!g("phone"))return toast("Add a name or phone number");
+ let cid=g("cid");
+ if(!cid){const l={id:uid(),name:g("name"),business:g("business"),phone:g("phone"),email:g("email"),address:g("address"),source:g("source"),cams:num(g("cams"))||"",stage:doBook&&g("type")==="Site walk"?"Site walk":"New lead",followUp:today(),notes:g("notes"),created:new Date().toISOString()};await save("leads",l,1);cid=l.id}
+ const call={id:uid(),at:new Date().toISOString(),name:g("name")||g("business"),phone:g("phone"),reason:g("type"),source:g("source"),booked:doBook,customer:cid};
+ await save("calls",call,1);
+ if(doBook){const j={id:uid(),...defaults("jobs"),customer:cid,type:g("type"),priority:g("pri"),date:g("date"),time:g("time"),techId:g("tech"),status:g("date")?"Scheduled":"Unscheduled",title:g("type")+" at "+(g("business")||g("name")),notes:g("notes")};await save("jobs",j,1);toast(j.date?"Booked for "+fdate(j.date):"Booked, waiting to be scheduled")}else toast("Call logged");
+ render();
+}
+function bookFind(){const q=$("b_find").value.toLowerCase().trim();const box=$("b_match");if(!q){box.innerHTML="";return}
+ const hits=[...arr("customers"),...arr("leads").filter(l=>!l.converted)].filter(c=>[c.name,c.business,c.phone,c.email,c.address].join(" ").toLowerCase().includes(q)||(c.phone||"").replace(/\D/g,"").includes(q.replace(/\D/g,"")||"~")).slice(0,5);
+ box.innerHTML=hits.length?hits.map(c=>`<button type="button" class="card" data-pick="${esc(c.id)}"><b>${esc(c.business||c.name)}${S.leads[c.id]?" (lead)":""}</b><small>${esc(c.phone)} · ${esc(c.address)}${memberOf(c.id)?" · Member":""}</small></button>`).join(""):`<p class="note">No match, so this caller will be saved as a new lead.</p>`}
+function pick(id){const c=who(id);if(!c)return;$("b_cid").value=id;for(const k of["name","business","phone","email","address"])$("b_"+k).value=c[k]||"";$("b_match").innerHTML=`<p class="note">Booking for existing ${S.leads[id]?"lead":"customer"}: <b>${esc(c.business||c.name)}</b>. <button type="button" data-unpick>Clear</button></p>`}
+async function importLead(){const t=$("s_paste").value;if(!t.trim())return toast("Paste the form email first");
+ const f=re=>(t.match(re)||[])[1]?.trim()||"";
+ const l={id:uid(),name:f(/name\s*[:\-]\s*(.+)/i),business:f(/(?:company|business)\s*[:\-]\s*(.+)/i),phone:f(/phone\s*[:\-]\s*(.+)/i)||f(/(\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4})/),email:f(/([\w.+\-]+@[\w\-]+\.[\w.\-]+)/),address:f(/address\s*[:\-]\s*(.+)/i),notes:f(/(?:message|comments?)\s*[:\-]\s*([\s\S]+)/i)||t,stage:"New lead",source:"Website form",followUp:today(),created:new Date().toISOString()};
+ await save("leads",l,1);$("s_paste").value="";toast("Lead added to the pipeline");open("leads",l.id)}
+function exportCsv(){const cols=["business","name","phone","email","address","source","installDate","warranty"];const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+ const rows=[cols.join(","),...arr("customers").map(c=>cols.map(k=>q(c[k])).join(","))];download("protec-customers.csv",rows.join("\n"))}
+
+/* ---------- render ---------- */
+function render(){
+ const m=$("main");const ae=document.activeElement;const f=m.contains(ae)?ae.id:null;let pos=null;try{pos=ae.selectionStart}catch(e){}
+ if(m.contains(ae)&&ae.closest("#bk"))return; // don't wipe the booking form while typing
+ if(!V[view])view="today";
+ m.innerHTML=V[view]();
+ for(const a of $("nav").children)a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+view);
+ if(view==="setup"&&$("users"))loadUsers();
+ if(f&&$(f)){const e=$(f);e.focus();try{if(pos!=null)e.setSelectionRange(pos,pos)}catch(x){}}
+}
+function refreshOpenEditor(){/* keep open dialogs as-is; a profile can be redrawn safely */if(editing&&editing.col==="customers"&&!$("ef")&&S.customers[editing.d.id]){editing.d=structuredClone(S.customers[editing.d.id]);customerProfile()}}
+function route(){if(editing)close();const h=(location.hash||"#today").slice(1);view=V[h]?h:"today";UI.q="";render();scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-ed],[data-new],[data-act],[data-lidel],[data-odel],[data-oadd],[data-accept],[data-pdel],[data-eqadd],[data-eqdel],[data-ptab],[data-js],[data-day],[data-pick],[data-unpick],[data-pladd],[data-pldel],[data-srcadd],[data-srcdel]");if(!t)return;
+ const D=t.dataset;
+ if(D.new)return open(D.new);
+ if(D.ed){if(editing)readAny();if(D.msgs)UI.ptab="msg";return open(D.ed,D.id)}
+ if(D.act){e.preventDefault();return act(D.act,t)}
+ if(D.lidel!==undefined){readAny();itemsOf(D.lidel).splice(+D.i,1);return editing.col==="quotes"?quoteEditor():invoiceEditor()}
+ if(D.odel!==undefined){readQuote();editing.d.options.splice(+D.odel,1);if(num(editing.d.recommended)>=editing.d.options.length)editing.d.recommended=0;return quoteEditor()}
+ if(t.hasAttribute("data-oadd")){readQuote();editing.d.options.push({name:"Option "+(editing.d.options.length+1),items:[]});return quoteEditor()}
+ if(D.accept!==undefined){const q=readQuote();q.status="Accepted";q.chosen=+D.accept;save("quotes",q,1);const l=S.leads[q.customer];if(l&&l.stage!=="Won"){l.stage="Won";l.value=qtotal(q).total;save("leads",l,1)}
+  const j={id:uid(),...defaults("jobs"),customer:q.customer,type:"Install",status:"Unscheduled",date:"",title:`Install: ${q.title} (${options(q)[q.chosen].name})`,notes:options(q)[q.chosen].items.map(i=>`${i.qty} × ${i.name}`).join("\n")};q.job=j.id;save("quotes",q,1);save("jobs",j,1);toast("Accepted. Install job added to Needs scheduling");editing.isNew=false;return quoteEditor()}
+ if(D.pdel!==undefined){readInv();editing.d.payments.splice(+D.pdel,1);return invoiceEditor()}
+ if(t.hasAttribute("data-eqadd")){readForm();(editing.d.eq||(editing.d.eq=[])).push({type:"Camera",qty:1});return formEditor()}
+ if(D.eqdel!==undefined){readForm();editing.d.eq.splice(+D.eqdel,1);return formEditor()}
+ if(D.ptab){UI.ptab=D.ptab;return customerProfile()}
+ if(D.js){const j=S.jobs[D.js];if(!j)return;j.status=D.to;const now=new Date(),loc=ymd(now)+"T"+pad(now.getHours())+":"+pad(now.getMinutes());if(D.to==="Working"&&!j.clockIn)j.clockIn=loc;if(D.to==="Done"&&j.clockIn&&!j.clockOut)j.clockOut=loc;
+  if(D.to==="Done"&&j.membership&&S.memberships[j.membership]){const m=S.memberships[j.membership];m.used=num(m.used)+1;const left=num(m.visits)-m.used;m.nextVisit=left>0?addMonths(today(),Math.round(12/num(m.visits))):"";save("memberships",m,1)}
+  save("jobs",j);toast(D.to==="Done"?"Job complete. Open it to create the invoice":"Status: "+D.to);return}
+ if(D.day!==undefined){UI.day=D.day==="0"?today():addDays(UI.day||today(),+D.day);return render()}
+ if(D.pick)return pick(D.pick);
+ if(t.hasAttribute("data-unpick")){$("b_cid").value="";$("b_match").innerHTML="";return}
+ if(t.hasAttribute("data-pladd")){S.settings.plans.push({name:"New plan",price:0,visits:1});saveSettings(1);return render()}
+ if(D.pldel!==undefined){S.settings.plans.splice(+D.pldel,1);saveSettings(1);return render()}
+ if(t.hasAttribute("data-srcadd")){S.settings.sources.push("New source");saveSettings(1);return render()}
+ if(D.srcdel!==undefined){S.settings.sources.splice(+D.srcdel,1);saveSettings(1);return render()}
+});
+$("ov").addEventListener("click",e=>{if(e.target.id==="ov")close()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&editing)close()});
+function liveTotals(){const d=editing.d;if(editing.col==="quotes"){options(d).forEach((o,i)=>{const t=qtotal(d,i);const el=document.querySelector(`[data-ot="${i}"]`);if(el)el.innerHTML=`${money2(t.sub)} + tax ${money2(t.tax)}<br><b>${money2(t.total)}</b>`})}else{const t=itotal(d);$("vtot").innerHTML=`Subtotal ${money2(t.sub)} · Tax ${money2(t.tax)}${num(d.discount)?" · Discount −"+money2(d.discount):""}<br><b>Total ${money2(t.total)}</b><br>Paid ${money2(t.paid)} · <b>Balance ${money2(t.bal)}</b>`}}
+document.addEventListener("input",e=>{const t=e.target,D=t.dataset;
+ if(t.id==="q"){UI.q=t.value;render()}
+ if(t.id==="b_find")bookFind();
+ if(D.li!==undefined){const it=itemsOf(D.li)[+D.i];it[D.k]=D.k==="name"?t.value:num(t.value);const row=t.parentNode.querySelector(".t");if(row)row.textContent=money2(num(it.qty)*num(it.price));liveTotals()}
+ if(t.id==="vdisc"){editing.d.discount=num(t.value);liveTotals()}
+});
+document.addEventListener("change",e=>{const t=e.target,D=t.dataset;
+ if(t.id==="jf"){UI.jf=t.value;render()}
+ if(t.id==="inf"){UI.inf=t.value;render()}
+ if(t.id==="rm"){UI.rmonths=+t.value;render()}
+ if(t.id==="day"&&t.value){UI.day=t.value;render()}
+ if(t.id==="qtax"){editing.d.taxable=t.checked;liveTotals()}
+ if(t.id==="vtax"){editing.d.taxable=t.checked;liveTotals()}
+ if(D.rec!==undefined){editing.d.recommended=+D.rec}
+ if(D.liadd!==undefined&&t.value!==""){readAny();const p=t.value==="custom"?{name:"",price:0}:S.pricebook[t.value];itemsOf(D.liadd).push({name:p.name,qty:1,price:num(p.price),taxable:p.taxable!==false&&p.taxable!=="No",cost:num(p.cost)});editing.col==="quotes"?quoteEditor():invoiceEditor();const ins=[...document.querySelectorAll(`[data-li="${D.liadd}"][data-k="qty"]`)].pop();ins?.focus();ins?.select()}
+ if(D.assign!==undefined){const j=S.jobs[D.assign];j.techId=t.value;if(!j.date){j.date=UI.day||today()}if(jst(j)==="Unscheduled")j.status="Scheduled";save("jobs",j)}
+ if(t.id==="f_plan"&&editing?.col==="memberships"){const p=S.settings.plans.find(p=>p.name===t.value);if(p){$("f_price").value=p.price;$("f_visits").value=p.visits;$("f_nextVisit").value=addMonths($("f_start").value||today(),p.visits>1?6:12)}}
+ if(t.id==="f_start"&&editing?.col==="memberships"){$("f_end").value=addMonths(t.value,12)}
+ if(D.pl!==undefined){const p=S.settings.plans[+D.pl];p[D.k]=D.k==="name"?t.value:num(t.value);saveSettings()}
+ if(D.src!==undefined){const old=S.settings.sources[+D.src];S.settings.sources[+D.src]=t.value;if(S.settings.spend[old]!=null){S.settings.spend[t.value]=S.settings.spend[old];delete S.settings.spend[old]}saveSettings()}
+ if(D.spend!==undefined){S.settings.spend[D.spend]=num(t.value);saveSettings()}
+ if(D.auto!==undefined){S.settings.automations={...(S.settings.automations||{}),[D.auto]:t.checked};saveSettings(1)}
+ if(t.id==="s_ar"){S.settings.autoReply=t.checked;saveSettings(1)}
+ if(t.id==="s_ars"){S.settings.autoReplySms=t.checked;saveSettings(1)}
+ if(t.id==="s_tax"){S.settings.tax=num(t.value);saveSettings()}
+ if(t.id==="s_terms"){S.settings.terms=num(t.value);saveSettings()}
+ if(t.id==="s_company"){S.settings.company=t.value;saveSettings()}
+});
+/* drag and drop on the dispatch board */
+document.addEventListener("dragstart",e=>{const c=e.target.closest?.("[data-drag]");if(c)e.dataTransfer.setData("text/plain",c.dataset.drag)});
+document.addEventListener("dragover",e=>{const c=e.target.closest?.("[data-drop]");if(c){e.preventDefault();c.classList.add("drop")}});
+document.addEventListener("dragleave",e=>{const c=e.target.closest?.("[data-drop]");if(c)c.classList.remove("drop")});
+document.addEventListener("drop",e=>{const c=e.target.closest?.("[data-drop]");if(!c)return;e.preventDefault();c.classList.remove("drop");const j=S.jobs[e.dataTransfer.getData("text/plain")];if(!j)return;
+ if(c.dataset.drop==="__un"){j.date="";j.status="Unscheduled"}else{j.techId=c.dataset.drop;j.date=UI.day||today();if(jst(j)==="Unscheduled")j.status="Scheduled"}save("jobs",j)});
+
+/* ---------- start ---------- */
+let usersCache=null;
+async function loadUsers(){const box=$("users");if(!box)return;try{if(!usersCache)usersCache=await api("users");const us=usersCache;usersCache=null;
+ box.innerHTML=list(us.map(u=>`<li><span><b>${esc(u.name||u.email)}</b><br><small>${esc(u.email)} · ${esc(u.role)}</small></span>${u.id===ME.user.id?"":`<button class="del" data-act="user_del" data-id="${esc(u.id)}">Remove</button>`}</span></li>`),"No logins")}catch(e){box.textContent=e.message}}
+async function loadMe(){const d=await api("me");ME={...d.user,...d,user:d.user};INT=d.integrations||{};setStatus("Synced");if(view==="setup")render();return d}
+async function boot(){
+ try{await loadMe()}catch(e){return}
+ $("login").classList.remove("on");
+ await pull();route();
+ setInterval(()=>{if(document.visibilityState==="visible")pull()},15000);
+ addEventListener("focus",pull);
+ if(location.search.includes("qbo=connected")){toast("QuickBooks connected");history.replaceState(null,"","/#setup")}
+}
+$("lf").addEventListener("submit",async e=>{e.preventDefault();$("l_err").textContent="";
+ try{await api("auth/login",{method:"POST",body:{email:$("l_email").value,password:$("l_pass").value}});$("l_pass").value="";boot()}catch(err){$("l_err").textContent=err.message}});
+route();boot();
+}
+</script>
+</body>
+</html>
