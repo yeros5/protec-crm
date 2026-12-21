@@ -19,6 +19,9 @@ before(async () => {
     calls.push({ method: req.method, url: req.url, body, headers: req.headers });
     const send = (o, s = 200) => { res.statusCode = s; res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(o)); };
     if (req.url.startsWith("/v1/checkout/sessions")) return send({ id: "cs_test_1", url: "https://checkout.stripe.test/cs_test_1" });
+    if (req.url.startsWith("/v1/webhook_endpoints")) return send({ id: "we_1", secret: "whsec_auto", livemode: false });
+    if (req.url.includes("/IncomingPhoneNumbers.json?")) return send({ incoming_phone_numbers: [{ sid: "PN1", phone_number: "+15595551111" }] });
+    if (req.url.includes("/IncomingPhoneNumbers/PN1.json")) return send({ sid: "PN1" });
     if (req.url.includes("/Messages.json")) return send({ sid: "SM" + calls.length, status: "queued" }, 201);
     if (req.url.startsWith("/v3/mail/send")) { res.statusCode = 202; return res.end(); }
     if (req.url.startsWith("/token")) return send({ access_token: "qa", refresh_token: "qr", expires_in: 3600 });
@@ -205,4 +208,17 @@ test("technicians can't delete or manage logins", async () => {
   assert.equal((await call("/api/docs/pricebook/p1", { method: "PUT", body: { name: "x" } })).status, 403);
   assert.equal((await call("/api/users")).status, 403);
   cookie = admin;
+});
+
+test("one-click Stripe webhook and Twilio reply setup", async () => {
+  const st = await call("/api/setup/stripe", { method: "POST", body: {} });
+  assert.equal(st.status, 200); assert.equal(st.data.url, base + "/api/stripe/webhook");
+  const reg = calls.filter((c) => c.url.startsWith("/v1/webhook_endpoints")).pop();
+  assert.match(reg.body, /enabled_events%5B0%5D=checkout.session.completed/);
+  const tw = await call("/api/setup/twilio", { method: "POST", body: {} });
+  assert.equal(tw.status, 200); assert.equal(tw.data.number, "+15595551111");
+  const upd = calls.filter((c) => c.url.includes("/IncomingPhoneNumbers/PN1.json")).pop();
+  assert.match(upd.body, /SmsUrl=/);
+  const me = await call("/api/me");
+  assert.equal(me.data.stripeWebhook, true); assert.equal(me.data.twilioInbound, true);
 });
