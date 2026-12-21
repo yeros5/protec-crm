@@ -38,3 +38,9 @@ TEST_DATABASE_URL=postgres://postgres@localhost:5432/crm_test npm test
 ```
 
 Going live, step by step: see [SETUP.md](SETUP.md).
+
+## Demo data
+
+Setup → **Load demo data** fills the app with made-up Fresno customers, jobs, estimates and invoices
+(all fictional, phone numbers 555-01xx). **Remove demo data** deletes only those records.
+From the command line: `CRM_URL=... CRM_EMAIL=... CRM_PASSWORD=... node scripts/seed-demo.js`.
